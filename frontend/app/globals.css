@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 243 97% 5%;
+    --foreground: 60 8% 95%;
+    --card: 243 60% 8%;
+    --card-foreground: 60 8% 95%;
+    --popover: 243 60% 8%;
+    --popover-foreground: 60 8% 95%;
+    --primary: 356 97% 40%;
+    --primary-foreground: 60 8% 95%;
+    --secondary: 243 40% 14%;
+    --secondary-foreground: 60 8% 90%;
+    --muted: 243 30% 12%;
+    --muted-foreground: 60 8% 60%;
+    --accent: 190 62% 14%;
+    --accent-foreground: 60 8% 95%;
+    --destructive: 356 97% 48%;
+    --destructive-foreground: 60 8% 95%;
+    --border: 243 30% 16%;
+    --input: 243 30% 16%;
+    --ring: 356 97% 48%;
+    --radius: 1rem;
+    --success: 140 85% 28%;
+    --success-foreground: 60 8% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.05];
+  }
+  .glass-dark {
+    @apply bg-card/90 backdrop-blur-xl border border-white/[0.04];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-bcp-gold-400 via-bcp-gold-300 to-bcp-gold-500 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-red {
+    @apply bg-gradient-to-r from-bcp-red-400 via-bcp-red-500 to-bcp-red-600 bg-clip-text text-transparent;
+  }
+
+  .gradient-text-prestige {
+    @apply bg-gradient-to-r from-bcp-gold-400 via-bcp-red-400 to-bcp-gold-500 bg-clip-text text-transparent;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(242, 5, 25, 0.04) 50%, transparent 100%);
+    background-size: 200% 100%;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dot-grid-dense {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .aurora-bg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .aurora-bg::before,
+  .aurora-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.1;
+    pointer-events: none;
+  }
+
+  .aurora-bg::before {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle at center, rgba(242, 5, 25, 0.4), transparent 70%);
+    top: -300px;
+    right: -200px;
+    animation: aurora-1 12s ease-in-out infinite;
+  }
+
+  .aurora-bg::after {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at center, rgba(9, 33, 38, 0.5), transparent 70%);
+    bottom: -250px;
+    left: -200px;
+    animation: aurora-2 15s ease-in-out infinite;
+  }
+
+  .aurora-bg .aurora-third {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.15), transparent 70%);
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.08;
+    position: absolute;
+    animation: aurora-3 18s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .metal-card {
+    position: relative;
+    background:
+      linear-gradient(170deg,
+        #0d0c22 0%,
+        #100c2e 18%,
+        #0b0e26 40%,
+        #0f0c2a 65%,
+        #0d0c22 100%
+      );
+    border: 1px solid rgba(255, 215, 0, 0.14);
+    box-shadow:
+      0 0 0 0.5px rgba(0, 0, 0, 0.9),
+      0 2px 6px rgba(0, 0, 0, 0.55),
+      0 8px 28px rgba(0, 0, 0, 0.6),
+      0 24px 72px rgba(0, 0, 0, 0.45),
+      0 48px 100px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 215, 0, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+      inset 1px 0 0 rgba(255, 215, 0, 0.04),
+      inset -1px 0 0 rgba(255, 215, 0, 0.04);
+    overflow: hidden;
+  }
+
+  /* Animated holographic foil — more vibrant than before */
+  .metal-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(255, 215, 0, 0.07) 18%,
+      rgba(242, 5, 25, 0.09) 36%,
+      rgba(147, 51, 234, 0.06) 54%,
+      rgba(59, 130, 246, 0.05) 72%,
+      rgba(255, 215, 0, 0.07) 88%,
+      transparent 100%
+    );
+    background-size: 300% 300%;
+    animation: holo-sweep 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Top-left ambient light source */
+  .metal-card::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -40%;
+    width: 180%;
+    height: 180%;
+    background: radial-gradient(
+      ellipse at 30% 25%,
+      rgba(255, 215, 0, 0.09) 0%,
+      rgba(255, 215, 0, 0.03) 30%,
+      transparent 60%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .metal-card > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .metal-edge {
+    position: relative;
+  }
+
+  /* Multi-stop gradient border — gold/red/gold sweep */
+  .metal-edge::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 215, 0, 0.45) 0%,
+      rgba(255, 215, 0, 0.2) 25%,
+      rgba(242, 5, 25, 0.2) 50%,
+      rgba(255, 215, 0, 0.25) 75%,
+      rgba(255, 215, 0, 0.45) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 0;
+    animation: holo-sweep 8s linear infinite;
+    background-size: 400% 400%;
+  }
+
+  .embossed {
+    color: rgba(255, 215, 0, 0.92);
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.8),
+      0 -1px 0 rgba(255, 215, 0, 0.25),
+      0 0 12px rgba(255, 215, 0, 0.12);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .text-glow-gold {
+    text-shadow:
+      0 0 6px rgba(255, 215, 0, 0.7),
+      0 0 20px rgba(255, 215, 0, 0.35),
+      0 0 40px rgba(255, 215, 0, 0.18),
+      0 0 80px rgba(255, 215, 0, 0.08);
+  }
+
+  .text-glow-red {
+    text-shadow:
+      0 0 10px rgba(242, 5, 25, 0.4),
+      0 0 30px rgba(242, 5, 25, 0.15),
+      0 0 50px rgba(242, 5, 25, 0.08);
+  }
+
+  .coin-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1a1a2e 0%, #0d0d1f 50%, #1a1a2e 100%);
+    border: 2px solid rgba(255, 215, 0, 0.2);
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.5),
+      0 0 20px rgba(255, 215, 0, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .coin-badge::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+    pointer-events: none;
+  }
+
+  .line-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-bcp-red-500 text-white hover:bg-bcp-red-400 active:scale-[0.98] transition-all duration-200 font-semibold rounded-2xl px-6 py-3;
+  }
+  .btn-accent {
+    @apply bg-bcp-gold-500 text-navy-900 hover:bg-bcp-gold-400 active:scale-[0.98] transition-all duration-200 font-semibold rounded-2xl px-6 py-3;
+  }
+  .btn-outline {
+    @apply border border-bcp-red-500/30 text-bcp-red-400 hover:bg-bcp-red-500/5 active:scale-[0.98] transition-all duration-200 font-semibold rounded-2xl px-6 py-3;
+  }
+  .card-dark {
+    @apply bg-card border border-white/[0.04] rounded-2xl transition-all duration-300 hover:border-white/[0.08];
+  }
+}
