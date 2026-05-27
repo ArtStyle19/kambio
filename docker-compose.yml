@@ -1,0 +1,54 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    volumes:
+      - db_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/app.db
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-production-use-openssl-rand-hex-32}
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=10080
+      - CORS_ORIGINS=[${FRONTEND_URL:-https://app.guillermo.pe},${API_URL:-https://api.guillermo.pe}]
+      - ENV=production
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    networks:
+      - civic_network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - INTERNAL_API_URL=http://backend:8000
+        - FRONTEND_URL=${FRONTEND_URL:-https://app.guillermo.pe}
+        - API_URL=${API_URL:-https://api.guillermo.pe}
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - civic_network
+
+  npm:
+    image: jc21/nginx-proxy-manager:latest
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+    restart: unless-stopped
+    networks:
+      - civic_network
+
+volumes:
+  db_data:
+  npm_data:
+  npm_letsencrypt:
+
+networks:
+  civic_network:
+    driver: bridge
