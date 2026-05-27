@@ -14,3 +14,9 @@ static/uploads/*.webp
 !static/uploads/.gitkeep
 .DS_Store
 *.log
+node_modules/
+node_modules/
+.next/
+dist/
+build/
+.env
