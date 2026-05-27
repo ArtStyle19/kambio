@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: backend.Dockerfile
+    ports:
+      - "8001:8000"
     volumes:
       - db_data:/app/data
     environment:
@@ -14,8 +16,6 @@ services:
       - ENV=production
       - LOG_LEVEL=INFO
     restart: unless-stopped
-    networks:
-      - civic_network
 
   frontend:
     build:
@@ -24,31 +24,12 @@ services:
         - INTERNAL_API_URL=http://backend:8000
         - FRONTEND_URL=${FRONTEND_URL:-https://app.guillermo.pe}
         - API_URL=${API_URL:-https://api.guillermo.pe}
+    ports:
+      - "3001:3000"
     depends_on:
       backend:
         condition: service_started
     restart: unless-stopped
-    networks:
-      - civic_network
-
-  npm:
-    image: jc21/nginx-proxy-manager:latest
-    ports:
-      - "80:80"
-      - "443:443"
-      - "81:81"
-    volumes:
-      - npm_data:/data
-      - npm_letsencrypt:/etc/letsencrypt
-    restart: unless-stopped
-    networks:
-      - civic_network
 
 volumes:
   db_data:
-  npm_data:
-  npm_letsencrypt:
-
-networks:
-  civic_network:
-    driver: bridge
